@@ -172,6 +172,14 @@ function draw() {
 - Treat every `bars.data(rows)` call as an update, including when a sketch edits rows in place and passes the same array again. The next request uses the new layout immediately.
 - Recomputing layout may replace the objects and discard custom properties. Read `bars.shapes()` again after an update. Styling, canvas transforms, and edits to current rectangles leave the cached layout intact.
 
+## Coding style
+
+Follow the surrounding code and [Prettier configuration](.prettierrc) first. Use [D3’s band scale](https://github.com/d3/d3-scale/blob/main/src/band.js) and [Observable Plot’s bar marks](https://github.com/observablehq/plot/blob/main/src/marks/bar.js) as references for new implementation patterns.
+
+- Use two-space indentation, double quotes, semicolons, and a 120-column print width. Omit spaces inside import, destructuring, and object literal braces.
+- Keep public factories small. Use named helpers for calculations such as scale construction and layout. Return `this` from configuration setters to support chaining.
+- Follow [the existing bar implementation](src/bar.js) for channel naming. In geometry loops, `I` holds row indices, `X` and `Y` hold channel arrays, and `i` identifies one row. Use descriptive names such as `domainX` and `scaleY` for domains and scales.
+
 ## Deferred decisions
 
 - Keyed matching across data updates, preserving animated positions, and handling bars entering or leaving the dataset.
