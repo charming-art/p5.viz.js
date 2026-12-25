@@ -60,6 +60,6 @@ for (const bar of bars.shapes()) {
 }
 ```
 
-`plot(bars)` and `plotShapes(bars)` fill bars black by default. Use `fill()` or `noFill()` before drawing to override the default. Both functions preserve the sketch's drawing state.
+`plot(bars)` fills bars black by default and preserves the sketch's drawing state. Use `fill()` or `noFill()` before drawing to override the default.
 
 Each shape exposes its row as `data`, its row number as `index`, and its original rectangle as `layout`. Edits to a shape persist until the canvas size or configuration changes or you call `bars.data(rows)` again.

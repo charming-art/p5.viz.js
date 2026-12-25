@@ -1,4 +1,4 @@
-export function plotShapes(bars) {
+export function plot(bars) {
   const {fillSet, fillColor} = this._renderer.states;
   this.push();
   try {
@@ -12,5 +12,3 @@ export function plotShapes(bars) {
     this.pop();
   }
 }
-
-export {plotShapes as plot};
