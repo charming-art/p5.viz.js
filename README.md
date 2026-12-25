@@ -40,7 +40,7 @@ npm install p5 p5.viz
 
 ```js
 import p5 from "p5";
-import {viz} from "p5.viz";
+import viz from "p5.viz";
 
 p5.registerAddon(viz);
 ```
