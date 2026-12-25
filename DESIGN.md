@@ -178,7 +178,7 @@ Follow the surrounding code and [Prettier configuration](.prettierrc) first. Use
 
 - Use two-space indentation, double quotes, semicolons, and a 120-column print width. Omit spaces inside import, destructuring, and object literal braces.
 - Keep public factories small. Use named helpers for calculations such as scale construction and layout. Return `this` from configuration setters to support chaining.
-- Follow [the existing bar implementation](src/bar.js) for channel naming. In geometry loops, `I` holds row indices, `X` and `Y` hold channel arrays, and `i` identifies one row. Use descriptive names such as `domainX` and `scaleY` for domains and scales.
+- Follow [the existing bar implementation](src/bars.js) for channel naming. In geometry loops, `I` holds row indices, `X` and `Y` hold channel arrays, and `i` identifies one row. Use descriptive names such as `domainX` and `scaleY` for domains and scales.
 
 ## Deferred decisions
 

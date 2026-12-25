@@ -1,5 +1,4 @@
 import {draw} from "./draw.js";
-import {registerAPI} from "./register.js";
 
 export class Viz {
   constructor(options = {}) {
@@ -15,5 +14,3 @@ export class Viz {
     draw(options);
   }
 }
-
-export const viz = registerAPI("Viz", Viz);
