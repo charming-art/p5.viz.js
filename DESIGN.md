@@ -174,6 +174,8 @@ function draw() {
 
 ## Coding style
 
+Implement a new feature only when a sketch in [test/examples](test/examples) uses it.
+
 Follow the surrounding code and [Prettier configuration](.prettierrc) first. Use [D3’s band scale](https://github.com/d3/d3-scale/blob/main/src/band.js) and [Observable Plot’s bar marks](https://github.com/observablehq/plot/blob/main/src/marks/bar.js) as references for new implementation patterns.
 
 - Use two-space indentation, double quotes, semicolons, and a 120-column print width. Omit spaces inside import, destructuring, and object literal braces.

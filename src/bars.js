@@ -15,17 +15,15 @@ class Bars {
   constructor(sketch) {
     this._sketch = sketch;
     this._data = [];
-    this._padding = 0.1;
   }
   data(rows) {
     this._data = rows;
     this._shapes = null;
     return this;
   }
-  x(channel, {padding = 0.1} = {}) {
-    if (channel !== this._x || padding !== this._padding) this._shapes = null;
+  x(channel) {
+    if (channel !== this._x) this._shapes = null;
     this._x = channel;
-    this._padding = padding;
     return this;
   }
   y(channel) {
@@ -39,7 +37,7 @@ class Bars {
 
     const X = this._data.map(encode(this._x));
     const Y = this._data.map(encode(this._y));
-    const scaleX = scaleBand(X, [0, width]).padding(this._padding);
+    const scaleX = scaleBand(X, [0, width]).padding(0.1);
     const scaleY = scaleLinear([0, max(Y, Number) || 1], [height, 0]);
     const shapes = this._data.map((data, index) => {
       const x = scaleX(X[index]);

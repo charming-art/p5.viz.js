@@ -49,7 +49,7 @@ p5.registerAddon(viz);
 
 ### Vertical bars
 
-`createBars()` creates a chart for the current canvas. Use `bars.data(rows)` to set or replace the data, `bars.x(channel)` for categories and `bars.y(channel)` for nonnegative values. Channels accept a field name, a function of the row or a numeric constant. The x scale accepts an optional padding fraction, as in `bars.x("letter", {padding: 0.1})`.
+`createBars()` creates a chart for the current canvas. Use `bars.data(rows)` to set or replace the data, `bars.x(channel)` for categories and `bars.y(channel)` for nonnegative values. Channels accept a field name, a function of the row or a numeric constant.
 
 Bars use the full canvas. To draw your own shapes, iterate over the rectangles:
 
