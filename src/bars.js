@@ -40,7 +40,7 @@ class Bars {
     const X = this._data.map(encode(this._x));
     const Y = this._data.map(encode(this._y));
     const scaleX = scaleBand(X, [0, width]).padding(this._padding);
-    const scaleY = scaleLinear([0, max(Y) || 1], [height, 0]);
+    const scaleY = scaleLinear([0, max(Y, Number) || 1], [height, 0]);
     const shapes = this._data.map((data, index) => {
       const x = scaleX(X[index]);
       const y = scaleY(Y[index]);
