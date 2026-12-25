@@ -22,11 +22,13 @@ Load p5.viz after p5.js. It registers itself automatically.
     createCanvas(640, 480);
     noLoop();
 
-    const barY = new p5.BarY();
-    barY.data(data);
-    barY.x("letter");
-    barY.y("frequency");
-    barY.plot();
+    const bars = createBars();
+    bars.data(data);
+    bars.x("letter");
+    bars.y("frequency");
+
+    fill(0);
+    plot(bars);
   }
 </script>
 ```
@@ -45,6 +47,23 @@ p5.registerAddon(viz);
 ```
 
 ## API reference
+
+### Vertical bars
+
+`createBars()` creates a chart for the current canvas. Use `bars.data(rows)` to set or replace the data, `bars.x(channel)` for categories and `bars.y(channel)` for nonnegative values. Channels accept a field name, a function of the row or a numeric constant. The x scale accepts an optional padding fraction, as in `bars.x("letter", {padding: 0.1})`.
+
+Margins default to zero. `bars.margin(top, right, bottom, left)` uses CSS shorthand order and accepts one to four numbers. For example, reserve space for labels and draw the bars yourself:
+
+```js
+bars.margin(0, 0, 24);
+textAlign(CENTER, TOP);
+for (const bar of bars.shapes()) {
+  rect(bar.x, bar.y, bar.width, bar.height);
+  text(bar.data.letter, bar.x + bar.width / 2, bar.y + bar.height + 5);
+}
+```
+
+`plot(bars)` and `plotShapes(bars)` both draw rectangles using the current p5 styles. Each shape exposes its row as `data`, its row number as `index`, and its original rectangle as `layout`. Edits to a shape persist until the canvas size or configuration changes or you call `bars.data(rows)` again.
 
 ### p5.Viz
 
