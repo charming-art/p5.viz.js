@@ -27,7 +27,6 @@ Load p5.viz after p5.js. It registers itself automatically.
     bars.x("letter");
     bars.y("frequency");
 
-    fill(0);
     plot(bars);
   }
 </script>
@@ -61,4 +60,6 @@ for (const bar of bars.shapes()) {
 }
 ```
 
-`plot(bars)` and `plotShapes(bars)` both draw rectangles using the current p5 styles. Each shape exposes its row as `data`, its row number as `index`, and its original rectangle as `layout`. Edits to a shape persist until the canvas size or configuration changes or you call `bars.data(rows)` again.
+`plot(bars)` and `plotShapes(bars)` fill bars black by default. Use `fill()` or `noFill()` before drawing to override the default. Both functions preserve the sketch's drawing state.
+
+Each shape exposes its row as `data`, its row number as `index`, and its original rectangle as `layout`. Edits to a shape persist until the canvas size or configuration changes or you call `bars.data(rows)` again.

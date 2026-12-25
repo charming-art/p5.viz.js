@@ -11,6 +11,5 @@ async function setup() {
   bars.data(data);
   bars.x("letter");
   bars.y("frequency");
-  fill(0);
   plot(bars);
 }
