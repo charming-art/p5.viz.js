@@ -1,5 +1,5 @@
-import {composeAddons} from "./register.js";
-import {barY} from "./bar.js";
-import {viz as vis} from "./viz.js";
+import {viz} from "./addon.js";
 
-export const viz = composeAddons(vis, barY);
+if (typeof p5 !== "undefined") p5.registerAddon(viz);
+
+export {viz};

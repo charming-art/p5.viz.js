@@ -7,9 +7,9 @@ async function setup() {
   const data = await response.json();
 
   // Create bar mark
-  const barY = new p5.BarY();
-  barY.data(data);
-  barY.x("letter");
-  barY.y("frequency");
-  barY.plot();
+  const bars = createBars();
+  bars.data(data);
+  bars.x("letter");
+  bars.y("frequency");
+  plot(bars);
 }

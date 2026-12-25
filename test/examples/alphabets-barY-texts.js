@@ -7,28 +7,20 @@ async function setup() {
   const data = await response.json();
 
   // Create bar mark
-  const barY = new p5.BarY();
-  barY.data(data);
-  barY.x("letter");
-  barY.y("frequency");
+  const bars = createBars();
+  bars.data(data);
+  bars.x("letter");
+  bars.y("frequency");
 
-  // Use custom shape
-  barY.useShape(({x, y, w, h, datum}) => {
-    const txt = datum.letter;
-    const tw = fontWidth(txt);
-    const th = fontAscent();
-    fill("black");
-    rect(x, y, w, h);
+  for (const bar of bars.shapes()) {
+    const letter = bar.data.letter;
+    fill(0);
+    rect(bar.x, bar.y, bar.width, bar.height);
     push();
-    translate(x, y + h);
-    fill("white");
-    scale(w / tw, h / th * 1.2);
-    text(txt, 0, 0);
+    translate(bar.x, bar.y + bar.height);
+    fill(255);
+    scale(bar.width / fontWidth(letter), (bar.height / fontAscent()) * 1.2);
+    text(letter, 0, 0);
     pop();
-  });
-
-  // Create a visualization and add the bar mark
-  const viz = new p5.Viz();
-  viz.add(barY);
-  viz.plot();
+  }
 }
