@@ -35,7 +35,6 @@ class Bars {
   shapes() {
     const {width, height} = this._sketch;
     if (this._shapes && width === this._width && height === this._height) return this._shapes;
-
     this._shapes = computeBars(this._options, {width, height});
     this._width = width;
     this._height = height;
