@@ -63,3 +63,19 @@ for (const bar of bars.shapes()) {
 `plot(bars)` fills bars black by default and preserves the sketch's drawing state. Use `fill()` or `noFill()` before drawing to override the default.
 
 Each shape exposes its row as `data`, its row number as `index`, and its original rectangle as `layout`. Edits to a shape persist until the canvas size or configuration changes or you call `bars.data(rows)` again.
+
+### Dots
+
+`createDots()` maps two nonnegative numeric channels to a scatterplot. Both scales start at zero and span the full canvas. Each dot has a center (`x`, `y`) and the same `data`, `index`, and `layout` properties as a bar. `plot(dots)` draws circles 6 pixels in diameter.
+
+```js
+const dots = createDots();
+dots.data(data);
+dots.x("weight");
+dots.y("height");
+plot(dots);
+```
+
+The [dot sketch](test/examples/pokemon-dots.js) draws circles. The [image sketch](test/examples/pokemon-dots-images.js) loops over `dots.shapes()` and centers a 60 × 60 sprite at each dot’s coordinates.
+
+The [example dataset](test/data/pokemon.json) follows the [original sketch](https://editor.p5js.org/subairui/sketches/jGeOMU5rJ). It keeps 98 of the first 100 Pokémon with weight below 1,800 hectograms and height below 54 decimeters. Measurements come from [PokéAPI](https://github.com/PokeAPI/pokeapi/blob/master/data/v2/csv/pokemon.csv). The image sketch loads [front sprites](https://github.com/PokeAPI/sprites) by URL.
