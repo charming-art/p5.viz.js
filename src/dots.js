@@ -6,17 +6,16 @@ class Dot extends Mark {
   compute({data, x, y}, {width, height}) {
     const X = data.map(encode(x));
     const Y = data.map(encode(y));
-    const radius = 3;
-    const scaleX = scaleLinear([0, max(X, Number) || 1], [radius, width - radius]).nice();
-    const scaleY = scaleLinear([0, max(Y, Number) || 1], [height - radius, radius]).nice();
+    const scaleX = scaleLinear([0, max(X, Number) || 1], [0, width]).nice();
+    const scaleY = scaleLinear([0, max(Y, Number) || 1], [height, 0]).nice();
     return data.map((row, index) => {
-      return shape({x: scaleX(X[index]), y: scaleY(Y[index]), radius}, row, index);
+      return shape({x: scaleX(X[index]), y: scaleY(Y[index])}, row, index);
     });
   }
   draw(sketch, shapes) {
     sketch.ellipseMode(sketch.CENTER);
-    for (const {x, y, radius} of shapes) {
-      sketch.circle(x, y, radius * 2);
+    for (const {x, y} of shapes) {
+      sketch.circle(x, y, 6);
     }
   }
 }
