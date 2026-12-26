@@ -76,6 +76,6 @@ dots.y("height");
 plot(dots);
 ```
 
-The [dot sketch](test/examples/pokemon-dots.js) draws circles. The [image sketch](test/examples/pokemon-dots-images.js) loops over `dots.shapes()` and draws a sprite for each row. It shifts sprites near the edges just enough to fit the canvas and draws a circle if an image fails to load.
+The [dot sketch](test/examples/pokemon-dots.js) draws circles. The [image sketch](test/examples/pokemon-dots-images.js) loops over `dots.shapes()` and centers a 60 × 60 sprite at each dot’s coordinates.
 
 The [example dataset](test/data/pokemon.json) follows the [original sketch](https://editor.p5js.org/subairui/sketches/jGeOMU5rJ). It keeps 98 of the first 100 Pokémon with weight below 1,800 hectograms and height below 54 decimeters. Measurements come from [PokéAPI](https://github.com/PokeAPI/pokeapi/blob/master/data/v2/csv/pokemon.csv). The image sketch loads [front sprites](https://github.com/PokeAPI/sprites) by URL.
