@@ -1,6 +1,6 @@
 # p5.viz.js design
 
-This document describes the proposed bar chart API. The [README](README.md) describes the current implementation.
+This document describes the proposed chart API, using bars as the running example. The [README](README.md) describes the current implementation.
 
 ## Purpose
 
@@ -37,9 +37,9 @@ The field names describe **encodings**. Letter determines horizontal position an
 
 ## Design decisions
 
-- **Use familiar p5 idioms.** A factory creates an object. Its methods configure the chart and expose geometry. Global drawing functions use the current p5 canvas and drawing state.
+- **Use familiar p5 idioms.** A factory creates an object. Its methods configure the chart and expose geometry. The global `plot()` function uses the current p5 canvas and drawing state.
 - **Keep spatial mappings predictable.** X always runs horizontally and Y vertically. The author chooses the orientation explicitly, even when both fields contain numbers.
-- **Compute layout independently of drawing.** Shapes, ticks, and guides share one layout. Authors can draw components in any order, skip them, or replace them.
+- **Compute layout independently of drawing.** Shapes, ticks, and guides share one layout. Authors can hide a component, style it with p5 functions, or draw a replacement before or after `plot()`.
 - **Expose the intermediate result.** Ordinary arrays and mutable objects let authors inspect, loop over, and animate the geometry. The computed layout stays available as a reference.
 
 ## Configuration
@@ -85,58 +85,87 @@ Use the [CSS margin shorthand order](https://developer.mozilla.org/en-US/docs/We
 
 For a 640 × 360 chart at the origin, the last example puts the plotting area at (48, 12) with a width of 572 and a height of 316.
 
-Automatic margins reserve space for standard axes, even when the sketch calls only `plotShapes(bars)`. Calling `plotAxes(bars)` later must align with the shapes already on screen. Use `bars.margin(0)` to give the entire rectangle to the marks. Larger labels may need more space. Changing `textSize()` during drawing never moves the bars.
+Automatic margins reserve space for standard axes, even when the sketch hides their lines, ticks, or labels. For example, `plot(bars, {tickLabels: false})` leaves space for custom labels. Use `bars.margin(0)` to give the entire rectangle to the marks. Larger labels may need more space. Changing `textSize()` during drawing never moves the bars.
 
 **Proposed extension.** Allow `"auto"` in any slot to keep that side automatic. For example, `bars.margin("auto", "auto", 32, 48)` sets only the bottom and left. Here `"auto"` means space for chart guides. The shorthand borrows CSS argument order only.
 
-## Drawing and replacement
+## Customizing a chart with `plot(mark, options?)`
 
-`plot(bars)` draws a complete chart with axes by default. It leaves clearing the canvas to the sketch. For finer control, replace that call with individual drawing commands.
+The proposed API uses one drawing function for bars and dots. Call `plot(bars)` to draw the default chart, including its axes. The sketch controls when to clear the canvas. The [README](README.md) lists the features available today.
+
+### Style or hide a component
+
+Use ordinary p5 functions before `plot()` to style the data marks. To style one component, define a method with its name in the options object.
 
 ```js
-push();
-stroke(230);
-plotGrid(bars);
-
-noStroke();
 fill("steelblue");
-plotShapes(bars);
+plot(bars, {
+  shapes: true,
+  axisLines: false,
+  gridLines() {
+    stroke(230);
+    strokeWeight(0.5);
+  },
+  tickLabels() {
+    noStroke();
+    fill(40);
+    textSize(14);
+  },
+});
+```
 
-stroke(60);
-plotAxisLines(bars);
-plotTicks(bars);
+| Component option | Effect for this call |
+| --- | --- |
+| Omitted | Follow the chart’s default visibility and styling. |
+| `true` | Draw the component with its usual styling. |
+| `false` | Skip drawing the component. Its geometry remains available. |
+| Method | Draw the component using the p5 styles set in the method. |
 
+For each visible component, `plot()` saves the drawing state with `push()`, applies the component defaults, calls its styling method once if supplied, draws the component, and restores the state with `pop()`. A method such as `tickLabels()` runs once for all labels on each call to `plot()`. It can use `frameCount` or other sketch state. Its styles stay local to the component.
+
+### Replace a component
+
+Set the component to `false` and loop over the matching geometry accessor. Use this approach for per-item styling or custom drawing. For example, keep the default guides and draw rounded bars with a highlighted letter.
+
+```js
+plot(bars, {shapes: false});
+
+push();
 noStroke();
-fill(30);
-textSize(14);
-plotTickLabels(bars);
+for (const bar of bars.shapes()) {
+  fill(bar.data.letter === "A" ? "orange" : "steelblue");
+  rect(bar.x, bar.y, bar.width, bar.height, 6);
+}
 pop();
 ```
 
-| Draw | Purpose |
+| Component | Geometry accessor |
 | --- | --- |
-| `plotShapes(bars)` | Draw the current bar rectangles with the active fill and stroke. |
-| `plotGrid(bars)` | Draw grid lines using the active stroke and stroke weight. |
-| `plotAxes(bars)` | Draw both axes, including lines, ticks, and labels. |
-| `plotXAxis(bars)`, `plotYAxis(bars)` | Draw one complete axis. |
-| `plotAxisLines(bars)`, `plotTicks(bars)`, `plotTickLabels(bars)` | Draw one part of both axes. Labels use the active font, text size, and fill. |
+| `shapes` | `bars.shapes()` |
+| `gridLines` | `bars.gridLines()` |
+| `axisLines` | `bars.axisLines()` |
+| `ticks` | `bars.ticks()` |
+| `tickLabels` | `bars.tickLabels()` |
+| `legendItems` (future) | `bars.legendItems()` |
 
-Drawing helpers isolate internal changes with `push()` and `pop()`. A sketch can use `translate()` or `rotate()` around a group of calls. These transforms affect rendering only. Use `bars.position()` to change the coordinates returned by the layout.
-
-To replace a component, omit its drawing call and draw from its geometry. For example, draw rounded bars and keep the standard axes.
+Draw a replacement before `plot()` to put it behind the chart, or afterward to put it on top. For example, draw a custom grid behind the bars.
 
 ```js
-for (const bar of bars.shapes()) {
-  rect(bar.x, bar.y, bar.width, bar.height, 6);
+push();
+stroke(220);
+for (const grid of bars.gridLines()) {
+  line(grid.x1, grid.y1, grid.x2, grid.y2);
 }
-plotAxes(bars);
+pop();
+
+plot(bars, {gridLines: false});
 ```
 
-`bars.xTicks()` and `bars.yTicks()` expose tick positions and labels for custom axes. Each tick provides `x`, `y`, and `label`. Tick positions lie on the axis so the sketch can choose its own label offset.
+Visibility and styling apply only to the current call. They leave margins, scales, and cached geometry intact. A sketch can wrap both the custom drawing and `plot()` in the same p5 transform to keep them aligned.
 
 ## Geometry and animation
 
-`bars.shapes()` returns an array in data order. A bar exposes:
+`bars.shapes()` returns an array in data order. Each bar has the following properties.
 
 | Property | Meaning |
 | --- | --- |
@@ -144,7 +173,7 @@ plotAxes(bars);
 | `layout` | Read-only computed rectangle with the same four fields. |
 | `data`, `index` | Original row and its index in the current dataset. |
 
-The sketch can attach properties such as velocity. Both `plotShapes(bars)` and `plot(bars)` draw the current rectangles. Axes and grid lines follow the computed scales. This lets a bar move away from its data position and return to it.
+The sketch can attach properties such as velocity. `plot(bars)` draws the current rectangles. Axes and grid lines follow the computed scales. This lets a bar move away from its data position and return to it.
 
 ```js
 // Replace draw() in the first sketch and add mousePressed().
