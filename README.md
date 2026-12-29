@@ -47,13 +47,33 @@ p5.registerAddon(viz);
 
 ## API reference
 
+### Axes and grid
+
+`plot(mark)` draws the marks with left and bottom axes, ticks, labels, and titles. Grid lines are off by default. Field names supply the titles. Use the channel's `label` option to show units or name a function accessor.
+
+```js
+dots.x("weight", {label: "Weight (hg)"});
+dots.y("height", {label: "Height (dm)"});
+plot(dots, {
+  shapes: false,
+  gridLines() {
+    stroke(220);
+  },
+});
+```
+
+Each component (`shapes`, `gridLines`, `axisLines`, `ticks`, `tickLabels`, `axisTitles`) accepts `true` to draw it, `false` to skip it, or a method to style it with p5 commands. The method runs once before that component is drawn. Styles stay local to the component.
+
+The layout reserves space for axes even when drawing custom shapes. Use `mark.margin(n)` to set a uniform margin in pixels. Visibility and styling leave the layout intact.
+
 ### Vertical bars
 
 `createBars()` creates a chart for the current canvas. Use `bars.data(rows)` to set or replace the data, `bars.x(channel)` for categories and `bars.y(channel)` for nonnegative values. Channels accept a field name, a function of the row or a numeric constant.
 
-Bars use the full canvas. To draw your own shapes, iterate over the rectangles:
+To draw your own shapes with the default axes, iterate over the rectangles:
 
 ```js
+plot(bars, {shapes: false});
 for (const bar of bars.shapes()) {
   fill(bar.data.letter === "A" ? "orange" : "steelblue");
   rect(bar.x, bar.y, bar.width, bar.height);
@@ -66,7 +86,7 @@ Each shape exposes its row as `data`, its row number as `index`, and its origina
 
 ### Dots
 
-`createDots()` maps two nonnegative numeric channels to a scatterplot. Both scales start at zero and span the full canvas. Each dot has a center (`x`, `y`) and the same `data`, `index`, and `layout` properties as a bar. `plot(dots)` draws circles 6 pixels in diameter.
+`createDots()` maps two nonnegative numeric channels to a scatterplot. Both scales start at zero and span the inner plotting area. Each dot has a center (`x`, `y`) and the same `data`, `index`, and `layout` properties as a bar. `plot(dots)` draws circles 6 pixels in diameter.
 
 ```js
 const dots = createDots();

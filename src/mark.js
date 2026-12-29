@@ -8,30 +8,45 @@ export class Mark {
   constructor(sketch) {
     this._sketch = sketch;
     this._options = {data: []};
-    this._shapes = null;
+    this._layout = null;
   }
   data(rows) {
     this._options.data = rows;
-    this._shapes = null;
+    this._layout = null;
     return this;
   }
-  x(channel) {
-    if (channel !== this._options.x) this._shapes = null;
+  x(channel, {label} = {}) {
+    this._options.xLabel = label;
+    if (channel !== this._options.x) this._layout = null;
     this._options.x = channel;
     return this;
   }
-  y(channel) {
-    if (channel !== this._options.y) this._shapes = null;
+  y(channel, {label} = {}) {
+    this._options.yLabel = label;
+    if (channel !== this._options.y) this._layout = null;
     this._options.y = channel;
     return this;
   }
+  margin(value) {
+    if (value !== this._options.margin) this._layout = null;
+    this._options.margin = value;
+    return this;
+  }
   shapes() {
+    return this._getLayout().shapes;
+  }
+  _getLayout() {
     const {width, height} = this._sketch;
-    if (this._shapes && width === this._width && height === this._height) return this._shapes;
-    this._shapes = this.compute(this._options, {width, height});
+    if (this._layout && width === this._width && height === this._height) return this._layout;
+    const {margin} = this._options;
+    const left = margin ?? Math.min(52, width / 3);
+    const right = width - (margin ?? Math.min(32, width / 3));
+    const top = margin ?? Math.min(32, height / 3);
+    const bottom = height - (margin ?? Math.min(52, height / 3));
+    this._layout = this.compute(this._options, {left, right, top, bottom});
     this._width = width;
     this._height = height;
-    return this._shapes;
+    return this._layout;
   }
 }
 

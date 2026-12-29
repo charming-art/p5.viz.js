@@ -3,14 +3,15 @@ import {scaleLinear} from "d3-scale";
 import {Mark, encode, shape} from "./mark.js";
 
 class Dot extends Mark {
-  compute({data, x, y}, {width, height}) {
+  compute({data, x, y}, {left, right, top, bottom}) {
     const X = data.map(encode(x));
     const Y = data.map(encode(y));
-    const scaleX = scaleLinear([0, max(X, Number) || 1], [0, width]).nice();
-    const scaleY = scaleLinear([0, max(Y, Number) || 1], [height, 0]).nice();
-    return data.map((row, index) => {
+    const scaleX = scaleLinear([0, max(X, Number) || 1], [left, right]).nice();
+    const scaleY = scaleLinear([0, max(Y, Number) || 1], [bottom, top]).nice();
+    const shapes = data.map((row, index) => {
       return shape({x: scaleX(X[index]), y: scaleY(Y[index])}, row, index);
     });
+    return {shapes, scaleX, scaleY};
   }
   draw(sketch, shapes) {
     sketch.ellipseMode(sketch.CENTER);

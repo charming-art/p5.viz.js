@@ -9,6 +9,7 @@ async function setup() {
   // Create bar mark
   const bars = createBars();
   bars.data(data);
+  bars.margin(0);
   bars.x("letter");
   bars.y("frequency");
 

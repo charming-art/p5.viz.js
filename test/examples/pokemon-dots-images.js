@@ -7,8 +7,15 @@ async function setup() {
   const images = await Promise.all(data.map((row) => loadImage(row.url)));
   const dots = createDots();
   dots.data(data);
-  dots.x("weight");
-  dots.y("height");
+  dots.x("weight", {label: "Weight (hg)"});
+  dots.y("height", {label: "Height (dm)"});
+
+  plot(dots, {
+    shapes: false,
+    gridLines() {
+      stroke(220);
+    },
+  });
 
   imageMode(CENTER);
   for (const dot of dots.shapes()) {

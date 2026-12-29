@@ -1,6 +1,7 @@
 async function setup() {
   createCanvas(640, 480);
   noLoop();
+  background(255);
 
   // Load data
   const response = await fetch("data/alphabets.json");
