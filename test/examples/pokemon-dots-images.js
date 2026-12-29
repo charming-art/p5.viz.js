@@ -6,6 +6,7 @@ async function setup() {
   const data = await loadJSON("data/pokemon.json");
   const images = await Promise.all(data.map((row) => loadImage(row.url)));
   const size = 60;
+
   const dots = createDots();
   dots.data(data);
   dots.inset(size / 2);

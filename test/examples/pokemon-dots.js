@@ -4,6 +4,7 @@ async function setup() {
   background(255);
 
   const data = await loadJSON("data/pokemon.json");
+
   const dots = createDots();
   dots.data(data);
   dots.x("weight", {label: "Weight (hg)"});
