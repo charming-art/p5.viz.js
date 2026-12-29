@@ -51,7 +51,7 @@ function ticks(scale) {
 export function plot(mark, options = {}) {
   const layout = mark._getLayout();
   const {shapes, scaleX, scaleY} = layout;
-  const {left, right, top, bottom} = layout.bounds;
+  const {left, right, top, bottom} = layout.plotBounds;
   const X = (layout.xTicks ??= ticks(scaleX));
   const Y = (layout.yTicks ??= ticks(scaleY));
 

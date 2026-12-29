@@ -64,7 +64,12 @@ plot(dots, {
 
 Each component (`shapes`, `gridLines`, `axisLines`, `ticks`, `tickLabels`, `axisTitles`) accepts `true` to draw it, `false` to skip it, or a method to style it with p5 commands. The method runs once before that component is drawn. Styles stay local to the component.
 
-The layout reserves space for axes even when drawing custom shapes. Use `mark.margin(n)` to set a uniform margin in pixels. Visibility and styling leave the layout intact.
+Bars and dots share two layout methods. Each takes one pixel value for all four sides.
+
+- `mark.margin(n)` sets the space outside the axes. The default layout reserves room for labels and titles.
+- `mark.inset(n)` reserves space inside the axes and defaults to zero. The axis lines stay fixed while the marks, ticks, and grid lines move together. For bars, the baseline moves up by the inset.
+
+Visibility and styling leave the layout intact.
 
 ### Vertical bars
 
@@ -95,8 +100,6 @@ dots.x("weight");
 dots.y("height");
 plot(dots);
 ```
-
-`dots.inset(n)` reserves space inside the axes on all four sides. It defaults to zero. The axes stay in place while dot centers, ticks, and grid lines move together.
 
 The [dot sketch](test/examples/pokemon-dots.js) draws circles. The [image sketch](test/examples/pokemon-dots-images.js) uses `dots.inset(size / 2)` to keep each centered 60 × 60 sprite inside the plotting area.
 

@@ -7,7 +7,7 @@ export function encode(channel) {
 export class Mark {
   constructor(sketch) {
     this._sketch = sketch;
-    this._options = {data: []};
+    this._options = {data: [], inset: 0};
     this._layout = null;
   }
   data(rows) {
@@ -32,19 +32,27 @@ export class Mark {
     this._options.margin = value;
     return this;
   }
+  inset(value) {
+    if (value !== this._options.inset) this._layout = null;
+    this._options.inset = value;
+    return this;
+  }
   shapes() {
     return this._getLayout().shapes;
   }
   _getLayout() {
     const {width, height} = this._sketch;
     if (this._layout && width === this._width && height === this._height) return this._layout;
-    const {margin} = this._options;
+    const {margin, inset} = this._options;
     const left = margin ?? Math.min(52, width / 3);
     const right = width - (margin ?? Math.min(32, width / 3));
     const top = margin ?? Math.min(32, height / 3);
     const bottom = height - (margin ?? Math.min(52, height / 3));
-    const bounds = {left, right, top, bottom};
-    this._layout = {bounds, ...this.compute(this._options, bounds)};
+    const plotBounds = {left, right, top, bottom};
+    const dx = Math.min(inset, (right - left) / 2);
+    const dy = Math.min(inset, (bottom - top) / 2);
+    const scaleBounds = {left: left + dx, right: right - dx, top: top + dy, bottom: bottom - dy};
+    this._layout = {plotBounds, ...this.compute(this._options, scaleBounds)};
     this._width = width;
     this._height = height;
     return this._layout;
