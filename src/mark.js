@@ -43,7 +43,8 @@ export class Mark {
     const right = width - (margin ?? Math.min(32, width / 3));
     const top = margin ?? Math.min(32, height / 3);
     const bottom = height - (margin ?? Math.min(52, height / 3));
-    this._layout = this.compute(this._options, {left, right, top, bottom});
+    const bounds = {left, right, top, bottom};
+    this._layout = {bounds, ...this.compute(this._options, bounds)};
     this._width = width;
     this._height = height;
     return this._layout;
