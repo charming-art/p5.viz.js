@@ -4,6 +4,10 @@ export function encode(channel) {
   return () => channel;
 }
 
+function resolveMargin(value, size, fallback) {
+  return value == null ? Math.min(fallback, size / 3) : Math.min(value, size / 2);
+}
+
 export class Mark {
   constructor(sketch) {
     this._sketch = sketch;
@@ -44,10 +48,10 @@ export class Mark {
     const {width, height} = this._sketch;
     if (this._layout && width === this._width && height === this._height) return this._layout;
     const {margin, inset} = this._options;
-    const left = margin ?? Math.min(52, width / 3);
-    const right = width - (margin ?? Math.min(32, width / 3));
-    const top = margin ?? Math.min(32, height / 3);
-    const bottom = height - (margin ?? Math.min(52, height / 3));
+    const left = resolveMargin(margin, width, 52);
+    const right = width - resolveMargin(margin, width, 32);
+    const top = resolveMargin(margin, height, 32);
+    const bottom = height - resolveMargin(margin, height, 52);
     const plotBounds = {left, right, top, bottom};
     const dx = Math.min(inset, (right - left) / 2);
     const dy = Math.min(inset, (bottom - top) / 2);
