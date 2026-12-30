@@ -3,16 +3,22 @@ import {scaleBand, scaleLinear} from "d3-scale";
 import {Mark, encode, shape} from "./mark.js";
 
 class Bar extends Mark {
-  compute({data, x, y}, {width, height}) {
+  compute({data, x, y}, {left, right, top, bottom}) {
     const X = data.map(encode(x));
     const Y = data.map(encode(y));
-    const scaleX = scaleBand(X, [0, width]).padding(0.1);
-    const scaleY = scaleLinear([0, max(Y, Number) || 1], [height, 0]);
-    return data.map((row, index) => {
+    const scaleX = scaleBand(X, [left, right]).padding(0.1);
+    const scaleY = scaleLinear([0, max(Y, Number) || 1], [bottom, top]);
+    const shapes = data.map((row, index) => {
       const x0 = scaleX(X[index]);
       const y0 = scaleY(Y[index]);
-      return shape({x: x0, y: y0, width: scaleX.bandwidth(), height: height - y0}, row, index);
+      return shape({x: x0, y: y0, width: scaleX.bandwidth(), height: bottom - y0}, row, index);
     });
+    return {shapes, scaleX, scaleY};
+  }
+  style(sketch) {
+    const {fillSet, fillColor} = sketch._renderer.states;
+    // p5 tracks explicit fills separately and uses null for noFill().
+    if (!fillSet && fillColor !== null) sketch.fill(0);
   }
   draw(sketch, shapes) {
     sketch.rectMode(sketch.CORNER);

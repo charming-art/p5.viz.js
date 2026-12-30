@@ -47,13 +47,38 @@ p5.registerAddon(viz);
 
 ## API reference
 
+### Axes and grid
+
+`plot(mark)` draws the marks with left and bottom axes, ticks, labels, and titles. Grid lines are off by default. Field names supply the titles. Use the channel's `label` option to show units or name a function accessor.
+
+```js
+dots.x("weight", {label: "Weight (hg)"});
+dots.y("height", {label: "Height (dm)"});
+plot(dots, {
+  shapes: false,
+  gridLines() {
+    stroke(220);
+  },
+});
+```
+
+Each component (`shapes`, `gridLines`, `axisLines`, `ticks`, `tickLabels`, `axisTitles`) accepts `true` to draw it, `false` to skip it, or a method to style it with p5 commands. The method runs once before that component is drawn. Styles stay local to the component.
+
+Bars and dots share two layout methods. Each takes one pixel value for all four sides.
+
+- `mark.margin(n)` sets the space outside the axes. The default layout reserves room for labels and titles.
+- `mark.inset(n)` reserves space inside the axes and defaults to zero. The axis lines stay fixed while the marks, ticks, and grid lines move together. For bars, the baseline moves up by the inset.
+
+Visibility and styling leave the layout intact.
+
 ### Vertical bars
 
 `createBars()` creates a chart for the current canvas. Use `bars.data(rows)` to set or replace the data, `bars.x(channel)` for categories and `bars.y(channel)` for nonnegative values. Channels accept a field name, a function of the row or a numeric constant.
 
-Bars use the full canvas. To draw your own shapes, iterate over the rectangles:
+To draw your own shapes with the default axes, iterate over the rectangles:
 
 ```js
+plot(bars, {shapes: false});
 for (const bar of bars.shapes()) {
   fill(bar.data.letter === "A" ? "orange" : "steelblue");
   rect(bar.x, bar.y, bar.width, bar.height);
@@ -66,7 +91,9 @@ Each shape exposes its row as `data`, its row number as `index`, and its origina
 
 ### Dots
 
-`createDots()` maps two nonnegative numeric channels to a scatterplot. Both scales start at zero and span the full canvas. Each dot has a center (`x`, `y`) and the same `data`, `index`, and `layout` properties as a bar. `plot(dots)` draws circles 6 pixels in diameter.
+`createDots()` maps two nonnegative numeric channels to a scatterplot. Both scales start at zero and span the inner plotting area. Each dot has a center (`x`, `y`) and the same `data`, `index`, and `layout` properties as a bar. `plot(dots)` draws hollow circles 6 pixels in diameter by default. Use `stroke()` to color the outlines and `fill()` for solid dots.
+
+Calling `noStroke()` hides hollow dots because it removes their outlines. For solid dots without outlines, call `fill("steelblue")` and `noStroke()` before `plot(dots)`.
 
 ```js
 const dots = createDots();
@@ -76,6 +103,6 @@ dots.y("height");
 plot(dots);
 ```
 
-The [dot sketch](test/examples/pokemon-dots.js) draws circles. The [image sketch](test/examples/pokemon-dots-images.js) loops over `dots.shapes()` and centers a 60 × 60 sprite at each dot’s coordinates.
+The [default sketch](test/examples/pokemon-dots.js) draws circles. The [styled sketch](test/examples/pokemon-dots-styled.js) uses p5 drawing commands to style the dots, grid lines, axis lines, ticks, tick labels, and axis titles independently. The [image sketch](test/examples/pokemon-dots-images.js) uses `dots.inset(size / 2)` to keep each centered 60 × 60 sprite inside the plotting area.
 
 The [example dataset](test/data/pokemon.json) follows the [original sketch](https://editor.p5js.org/subairui/sketches/jGeOMU5rJ). It keeps 98 of the first 100 Pokémon with weight below 1,800 hectograms and height below 54 decimeters. Measurements come from [PokéAPI](https://github.com/PokeAPI/pokeapi/blob/master/data/v2/csv/pokemon.csv). The image sketch loads [front sprites](https://github.com/PokeAPI/sprites) by URL.
