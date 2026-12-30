@@ -10,26 +10,33 @@ async function setup() {
   dots.x("weight", {label: "Weight (hg)"});
   dots.y("height", {label: "Height (dm)"});
 
+  const threshold = 1000;
+  const blue = "#4269d0";
+  const accent = "#b34419";
+
   plot(dots, {
-    shapes() {
-      fill("#4269d0");
+    shapes(dot) {
+      fill(dot.data.weight >= threshold ? accent : blue);
       noStroke();
     },
-    gridLines() {
-      stroke("#e2e5ea");
+    gridLines(tick) {
+      stroke(tick.axis === "x" && tick.value === threshold ? accent : "#e2e5ea");
     },
-    axisLines() {
-      stroke("#adb5bd");
+    axisLines(line) {
+      stroke(line.axis === "x" ? "#6c757d" : "#adb5bd");
     },
-    ticks() {
-      stroke("#adb5bd");
+    ticks(tick) {
+      stroke(tick.axis === "x" && tick.value >= threshold ? accent : "#adb5bd");
     },
-    tickLabels() {
+    tickLabels(tick) {
       fill("#6c757d");
-      textSize(12);
+      if (tick.axis === "x" && tick.value >= threshold) {
+        fill(accent);
+        textStyle(BOLD);
+      }
     },
-    axisTitles() {
-      fill("#212529");
+    axisTitles(title) {
+      fill(title.axis === "x" ? accent : "#212529");
       textSize(14);
       textStyle(BOLD);
     },

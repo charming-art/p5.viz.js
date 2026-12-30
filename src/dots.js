@@ -26,12 +26,10 @@ class Dot extends Mark {
   }
   style(sketch) {
     if (!sketch._renderer.states.fillSet) sketch.noFill();
-  }
-  draw(sketch, shapes) {
     sketch.ellipseMode(sketch.CENTER);
-    for (const {x, y} of shapes) {
-      sketch.circle(x, y, 6);
-    }
+  }
+  draw(sketch, {x, y}) {
+    sketch.circle(x, y, 6);
   }
 }
 

@@ -106,10 +106,8 @@ plot(bars, {
     stroke(230);
     strokeWeight(0.5);
   },
-  tickLabels() {
-    noStroke();
-    fill(40);
-    textSize(14);
+  tickLabels(tick) {
+    if (tick.axis === "x" && tick.value === "A") fill("orange");
   },
 });
 ```
@@ -121,11 +119,13 @@ plot(bars, {
 | `false` | Skip drawing the component. Its geometry remains available. |
 | Method | Draw the component using the p5 styles set in the method. |
 
-For each visible component, `plot()` saves the drawing state with `push()`, applies the component defaults, calls its styling method once if supplied, draws the component, and restores the state with `pop()`. A method such as `tickLabels()` runs once for all labels on each call to `plot()`. It can use `frameCount` or other sketch state. Its styles stay local to the component.
+For each visible component, `plot()` saves the drawing state, applies the defaults, draws the elements, and restores the state. When a styling method is present, each element gets its own `push()` and `pop()` around the method and drawing command. This lets a sketch highlight one item without resetting styles for the next. Default rendering skips the per-element state saves.
+
+Each method runs once per element, even when it declares no parameters. `shapes(shape)` receives the current shape, so the sketch can compare it directly with the result of `pick()`. Grid lines, ticks, and tick labels share read-only tick objects with the axis, raw value, formatted label, position, and index within the axis. Axis lines receive the axis identifier in `line.axis`, and titles also receive the label in `title.label`.
 
 ### Replace a component
 
-Set the component to `false` and loop over the matching geometry accessor. Use this approach for per-item styling or custom drawing. For example, keep the default guides and draw rounded bars with a highlighted letter.
+Set the component to `false` and loop over the matching geometry accessor. Use this approach for custom drawing or to control drawing state manually. For example, keep the default guides and draw rounded bars with a highlighted letter.
 
 ```js
 plot(bars, {shapes: false});
