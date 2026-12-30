@@ -1,12 +1,37 @@
-import {ticks, drawGridLines, drawAxisLines, drawTicks, drawTickLabels, drawAxisTitles} from "./axis.js";
+import {
+  axisTitles,
+  ticks,
+  drawGridLine,
+  drawAxisLine,
+  drawTick,
+  alignTickLabel,
+  drawTickLabel,
+  alignAxisTitle,
+  drawAxisTitle,
+} from "./axis.js";
 
-function component(sketch, option, style, draw) {
+function component(sketch, option, style, items, draw, bounds, align) {
   if (option === false) return;
   sketch.push();
   try {
     style(sketch);
-    if (typeof option === "function") option();
-    draw();
+    if (typeof option !== "function") {
+      for (const item of items) {
+        align?.(sketch, item);
+        draw(sketch, item, bounds);
+      }
+      return;
+    }
+    for (const item of items) {
+      sketch.push();
+      try {
+        align?.(sketch, item);
+        option(item);
+        draw(sketch, item, bounds);
+      } finally {
+        sketch.pop();
+      }
+    }
   } finally {
     sketch.pop();
   }
@@ -30,13 +55,14 @@ function textStyle(sketch) {
 
 export function plot(mark, options = {}) {
   const layout = mark._getLayout();
-  layout.xTicks ??= ticks(layout.scaleX);
-  layout.yTicks ??= ticks(layout.scaleY);
+  const {scaleX, scaleY, plotBounds, shapes} = layout;
+  const guides = (layout.ticks ??= [...ticks(scaleX, "x"), ...ticks(scaleY, "y")]);
+  const axes = [{axis: "y"}, {axis: "x"}];
 
-  component(this, options.gridLines ?? false, gridStyle, () => drawGridLines(this, layout));
-  component(this, options.shapes, (sketch) => mark.style(sketch), () => mark.draw(this, layout.shapes));
-  component(this, options.axisLines, lineStyle, () => drawAxisLines(this, layout));
-  component(this, options.ticks, lineStyle, () => drawTicks(this, layout));
-  component(this, options.tickLabels, textStyle, () => drawTickLabels(this, layout));
-  component(this, options.axisTitles, textStyle, () => drawAxisTitles(this, layout, mark._options));
+  component(this, options.gridLines ?? false, gridStyle, guides, drawGridLine, plotBounds);
+  component(this, options.shapes, mark.style, shapes, mark.draw);
+  component(this, options.axisLines, lineStyle, axes, drawAxisLine, plotBounds);
+  component(this, options.ticks, lineStyle, guides, drawTick, plotBounds);
+  component(this, options.tickLabels, textStyle, guides, drawTickLabel, plotBounds, alignTickLabel);
+  component(this, options.axisTitles, textStyle, axisTitles(mark._options), drawAxisTitle, plotBounds, alignAxisTitle);
 }

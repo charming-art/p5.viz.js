@@ -62,7 +62,30 @@ plot(dots, {
 });
 ```
 
-Each component (`shapes`, `gridLines`, `axisLines`, `ticks`, `tickLabels`, `axisTitles`) accepts `true` to draw it, `false` to skip it, or a method to style it with p5 commands. The method runs once before that component is drawn. Styles stay local to the component.
+Each component (`shapes`, `gridLines`, `axisLines`, `ticks`, `tickLabels`, `axisTitles`) accepts `true` to draw it, `false` to skip it, or a method to style it with p5 commands. A styling method runs before **each element** is drawn, even if the method declares no parameters. Each element starts with the component’s default styling. Changes made inside the method stay local to that element.
+
+| Method | Argument |
+| --- | --- |
+| `shapes(shape)` | The same object returned by `mark.shapes()` for that row, including `data`, `index`, and `layout`. |
+| `gridLines(tick)`, `ticks(tick)`, `tickLabels(tick)` | A read-only tick with `axis` (`"x"` or `"y"`), raw `value`, formatted `label`, pixel `position`, and zero-based `index` within the axis. |
+| `axisLines(line)` | An object with `axis`. |
+| `axisTitles(title)` | An object with `axis` and the title’s `label` without the arrow. |
+
+Use `textAlign()` inside `tickLabels()` or `axisTitles()` to override the default alignment for a label. Bars always use `rectMode(CORNER)` and dots use `ellipseMode(CENTER)` so their geometry matches `pick()`. To use other drawing modes, hide the shapes and draw them yourself.
+
+The [styled Pokémon sketch](test/examples/pokemon-dots-styled.js) highlights Pokémon weighing at least 1,000 hg and marks that threshold on the weight axis.
+
+```js
+plot(dots, {
+  shapes(dot) {
+    fill(dot.data.weight >= 1000 ? "#b34419" : "#4269d0");
+    noStroke();
+  },
+  gridLines(tick) {
+    if (tick.axis === "x" && tick.value === 1000) stroke("#b34419");
+  },
+});
+```
 
 Bars and dots share two layout methods. Each takes one pixel value for all four sides.
 
