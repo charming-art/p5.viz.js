@@ -34,7 +34,7 @@ export function plot(mark, options = {}) {
   layout.yTicks ??= ticks(layout.scaleY);
 
   component(this, options.gridLines ?? false, gridStyle, () => drawGridLines(this, layout));
-  component(this, options.shapes, mark.style, () => mark.draw(this, layout.shapes));
+  component(this, options.shapes, (sketch) => mark.style(sketch), () => mark.draw(this, layout.shapes));
   component(this, options.axisLines, lineStyle, () => drawAxisLines(this, layout));
   component(this, options.ticks, lineStyle, () => drawTicks(this, layout));
   component(this, options.tickLabels, textStyle, () => drawTickLabels(this, layout));
