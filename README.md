@@ -71,6 +71,8 @@ Each component (`shapes`, `gridLines`, `axisLines`, `ticks`, `tickLabels`, `axis
 | `axisLines(line)` | An object with `axis`. |
 | `axisTitles(title)` | An object with `axis` and the title’s `label` without the arrow. |
 
+Use `textAlign()` inside `tickLabels()` or `axisTitles()` to override the default alignment for a label. Bars always use `rectMode(CORNER)` and dots use `ellipseMode(CENTER)` so their geometry matches `pick()`. To use other drawing modes, hide the shapes and draw them yourself.
+
 The [styled Pokémon sketch](test/examples/pokemon-dots-styled.js) highlights Pokémon weighing at least 1,000 hg and marks that threshold on the weight axis.
 
 ```js

@@ -32,9 +32,9 @@ class Bar extends Mark {
     const {fillSet, fillColor} = sketch._renderer.states;
     // p5 tracks explicit fills separately and uses null for noFill().
     if (!fillSet && fillColor !== null) sketch.fill(0);
-    sketch.rectMode(sketch.CORNER);
   }
   draw(sketch, {x, y, width, height}) {
+    sketch.rectMode(sketch.CORNER);
     sketch.rect(x, y, width, height);
   }
 }

@@ -26,9 +26,9 @@ class Dot extends Mark {
   }
   style(sketch) {
     if (!sketch._renderer.states.fillSet) sketch.noFill();
-    sketch.ellipseMode(sketch.CENTER);
   }
   draw(sketch, {x, y}) {
+    sketch.ellipseMode(sketch.CENTER);
     sketch.circle(x, y, 6);
   }
 }

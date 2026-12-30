@@ -39,22 +39,22 @@ export function drawTick(sketch, {axis, position}, {left, bottom}) {
   else sketch.line(left - 6, position, left, position);
 }
 
+export function alignTickLabel(sketch, {axis}) {
+  if (axis === "x") sketch.textAlign(sketch.CENTER, sketch.TOP);
+  else sketch.textAlign(sketch.RIGHT, sketch.CENTER);
+}
+
 export function drawTickLabel(sketch, {axis, position, label}, {left, bottom}) {
-  if (axis === "x") {
-    sketch.textAlign(sketch.CENTER, sketch.TOP);
-    sketch.text(label, position, bottom + 10);
-  } else {
-    sketch.textAlign(sketch.RIGHT, sketch.CENTER);
-    sketch.text(label, left - 10, position);
-  }
+  if (axis === "x") sketch.text(label, position, bottom + 10);
+  else sketch.text(label, left - 10, position);
+}
+
+export function alignAxisTitle(sketch, {axis}) {
+  if (axis === "x") sketch.textAlign(sketch.RIGHT, sketch.TOP);
+  else sketch.textAlign(sketch.LEFT, sketch.BOTTOM);
 }
 
 export function drawAxisTitle(sketch, {axis, label}, {left, right, top, bottom}) {
-  if (axis === "x") {
-    sketch.textAlign(sketch.RIGHT, sketch.TOP);
-    sketch.text(label + " →", right, bottom + 32);
-  } else {
-    sketch.textAlign(sketch.LEFT, sketch.BOTTOM);
-    sketch.text("↑ " + label, left, top - 10);
-  }
+  if (axis === "x") sketch.text(label + " →", right, bottom + 32);
+  else sketch.text("↑ " + label, left, top - 10);
 }
