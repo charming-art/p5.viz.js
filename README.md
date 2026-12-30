@@ -91,7 +91,7 @@ Each shape exposes its row as `data`, its row number as `index`, and its origina
 
 ### Dots
 
-`createDots()` maps two nonnegative numeric channels to a scatterplot. Both scales start at zero and span the inner plotting area. Each dot has a center (`x`, `y`) and the same `data`, `index`, and `layout` properties as a bar. `plot(dots)` draws circles 6 pixels in diameter.
+`createDots()` maps two nonnegative numeric channels to a scatterplot. Both scales start at zero and span the inner plotting area. Each dot has a center (`x`, `y`) and the same `data`, `index`, and `layout` properties as a bar. `plot(dots)` draws hollow circles 6 pixels in diameter by default. Use `stroke()` to color the outlines and `fill()` for solid dots.
 
 ```js
 const dots = createDots();

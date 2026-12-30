@@ -13,6 +13,9 @@ class Dot extends Mark {
     });
     return {shapes, scaleX, scaleY};
   }
+  style(sketch) {
+    if (!sketch._renderer.states.fillSet) sketch.noFill();
+  }
   draw(sketch, shapes) {
     sketch.ellipseMode(sketch.CENTER);
     for (const {x, y} of shapes) {

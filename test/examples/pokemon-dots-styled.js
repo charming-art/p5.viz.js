@@ -12,8 +12,7 @@ async function setup() {
 
   plot(dots, {
     shapes() {
-      fill("#4269d0");
-      noStroke();
+      stroke("#4269d0");
     },
     gridLines() {
       stroke("#e2e5ea");

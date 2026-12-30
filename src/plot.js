@@ -12,12 +12,6 @@ function component(sketch, option, style, draw) {
   }
 }
 
-function shapeStyle(sketch) {
-  const {fillSet, fillColor} = sketch._renderer.states;
-  // p5 tracks explicit fills separately and uses null for noFill().
-  if (!fillSet && fillColor !== null) sketch.fill(0);
-}
-
 function lineStyle(sketch) {
   sketch.stroke(0);
   sketch.strokeWeight(1);
@@ -40,7 +34,7 @@ export function plot(mark, options = {}) {
   layout.yTicks ??= ticks(layout.scaleY);
 
   component(this, options.gridLines ?? false, gridStyle, () => drawGridLines(this, layout));
-  component(this, options.shapes, shapeStyle, () => mark.draw(this, layout.shapes));
+  component(this, options.shapes, mark.style, () => mark.draw(this, layout.shapes));
   component(this, options.axisLines, lineStyle, () => drawAxisLines(this, layout));
   component(this, options.ticks, lineStyle, () => drawTicks(this, layout));
   component(this, options.tickLabels, textStyle, () => drawTickLabels(this, layout));
