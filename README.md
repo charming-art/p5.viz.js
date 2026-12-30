@@ -71,6 +71,15 @@ Bars and dots share two layout methods. Each takes one pixel value for all four 
 
 Visibility and styling leave the layout intact.
 
+### Picking a shape
+
+Call `pick()` in `draw()` to find a shape under the mouse. It returns the same object you get from `shapes()`, using its current position, or `null` if nothing matches. Your sketch draws the hover effect.
+
+- `bars.pick(x, y)` returns the last bar containing the point.
+- `dots.pick(x, y, radius)` returns the nearest dot within the radius, which defaults to 6 canvas pixels. The last dot wins ties.
+
+Both methods default to `mouseX` and `mouseY`. The [letter frequency sketch](test/examples/alphabets-bars-hover.js) uses `bars.pick()` to highlight a bar and show its percentage. The [Pokémon sketch](test/examples/pokemon-dots-hover.js) uses `dots.pick(mouseX, mouseY, 12)` to show a name and sprite.
+
 ### Vertical bars
 
 `createBars()` creates a chart for the current canvas. Use `bars.data(rows)` to set or replace the data, `bars.x(channel)` for categories and `bars.y(channel)` for nonnegative values. Channels accept a field name, a function of the row or a numeric constant.

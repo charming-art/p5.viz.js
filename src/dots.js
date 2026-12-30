@@ -13,6 +13,17 @@ class Dot extends Mark {
     });
     return {shapes, scaleX, scaleY};
   }
+  pick(x = this._sketch.mouseX, y = this._sketch.mouseY, radius = 6) {
+    let nearest = null;
+    for (const dot of this.shapes()) {
+      const distance = Math.hypot(dot.x - x, dot.y - y);
+      if (distance <= radius) {
+        nearest = dot;
+        radius = distance;
+      }
+    }
+    return nearest;
+  }
   style(sketch) {
     if (!sketch._renderer.states.fillSet) sketch.noFill();
   }

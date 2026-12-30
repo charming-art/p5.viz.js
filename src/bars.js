@@ -15,6 +15,15 @@ class Bar extends Mark {
     });
     return {shapes, scaleX, scaleY};
   }
+  pick(x = this._sketch.mouseX, y = this._sketch.mouseY) {
+    const bars = this.shapes();
+    for (let i = bars.length - 1; i >= 0; --i) {
+      const bar = bars[i];
+      if (bar.width <= 0 || bar.height <= 0) continue;
+      if (x >= bar.x && x <= bar.x + bar.width && y >= bar.y && y <= bar.y + bar.height) return bar;
+    }
+    return null;
+  }
   style(sketch) {
     const {fillSet, fillColor} = sketch._renderer.states;
     // p5 tracks explicit fills separately and uses null for noFill().
