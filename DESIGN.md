@@ -50,7 +50,7 @@ The field names describe **encodings**. Letter determines horizontal position an
 | `bars.data(rows)` | Set or replace the array of rows. Keep the encoding and layout settings. |
 | `bars.x(channel, options?)` | Map data to the horizontal axis. |
 | `bars.y(channel, options?)` | Map data to the vertical axis. |
-| `bars.horizontal(enabled = true)` | Use horizontal bars. Pass `false` to return to vertical bars. |
+| `bars.direction(axis)` | Extend bars along `"x"` (horizontal) or `"y"` (vertical, the default). |
 | `bars.position(x, y)` | Place the top-left corner of the outer chart rectangle. Defaults to `(0, 0)`. |
 | `bars.size(width, height)` | Set the outer dimensions, including margins. Defaults to the current canvas dimensions. |
 | `bars.margin(...sides)` | Reserve space inside the outer rectangle. Defaults to automatic margins. |
@@ -61,12 +61,13 @@ Channels accept field names, row accessors, or numeric constants. Options are na
 
 ```js
 // Vertical bars, the default
+bars.direction("y");
 bars.x("letter");
-bars.y("frequency", {domain: [0, 10]});
+bars.y("frequency");
 
 // Horizontal bars
-bars.horizontal();
-bars.x("frequency", {domain: [0, 10]});
+bars.direction("x");
+bars.x("frequency");
 bars.y("letter");
 ```
 

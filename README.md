@@ -90,7 +90,7 @@ plot(dots, {
 Bars and dots share two layout methods. Each takes one pixel value for all four sides.
 
 - `mark.margin(n)` sets the space outside the axes. The default layout reserves room for labels and titles.
-- `mark.inset(n)` reserves space inside the axes and defaults to zero. The axis lines stay fixed while the marks, ticks, and grid lines move together. For bars, the baseline moves up by the inset.
+- `mark.inset(n)` reserves space inside the axes and defaults to zero. The axis lines stay fixed while the marks, ticks, and grid lines move together. The bar baseline moves up for vertical bars and right for horizontal bars.
 
 Visibility and styling leave the layout intact.
 
@@ -103,9 +103,25 @@ Call `pick()` in `draw()` to find a shape under the mouse. It returns the same o
 
 Both methods default to `mouseX` and `mouseY`. The [letter frequency sketch](test/examples/alphabets-bars-hover.js) uses `bars.pick()` to highlight a bar and show its percentage. The [Pokémon sketch](test/examples/pokemon-dots-hover.js) uses `dots.pick(mouseX, mouseY, 12)` to show a name and sprite.
 
-### Vertical bars
+### Bars
 
-`createBars()` creates a chart for the current canvas. Use `bars.data(rows)` to set or replace the data, `bars.x(channel)` for categories and `bars.y(channel)` for nonnegative values. Channels accept a field name, a function of the row or a numeric constant.
+`createBars()` creates a chart for the current canvas. Use `bars.data(rows)` to set or replace the data. Channels accept a field name, a function of the row or a numeric constant.
+
+`bars.direction(axis)` sets the axis along which bars extend. Changing direction leaves the fields assigned to `x` and `y` in place.
+
+| Direction | `bars.x()` | `bars.y()` |
+| --- | --- | --- |
+| [Vertical](test/examples/alphabets-bars.js), `"y"` (default) | Categories from left to right | Nonnegative values |
+| [Horizontal](test/examples/alphabets-bars-horizontal.js), `"x"` | Nonnegative values | Categories from top to bottom |
+
+```js
+const bars = createBars();
+bars.data(data);
+bars.direction("x");
+bars.x("frequency");
+bars.y("letter");
+plot(bars);
+```
 
 To draw your own shapes with the default axes, iterate over the rectangles:
 
