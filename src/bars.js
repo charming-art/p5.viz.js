@@ -2,6 +2,14 @@ import {max} from "d3-array";
 import {scaleBand, scaleLinear} from "d3-scale";
 import {Mark, encode, shape} from "./mark.js";
 
+function categoryScale(values, range) {
+  return scaleBand(values, range).padding(0.1);
+}
+
+function valueScale(values, range) {
+  return scaleLinear([0, max(values, Number) || 1], range);
+}
+
 class Bar extends Mark {
   direction(value) {
     if (value !== "x" && value !== "y") throw new Error("Expected bar direction x or y.");
@@ -47,14 +55,6 @@ class Bar extends Mark {
     sketch.rectMode(sketch.CORNER);
     sketch.rect(x, y, width, height);
   }
-}
-
-function categoryScale(values, range) {
-  return scaleBand(values, range).padding(0.1);
-}
-
-function valueScale(values, range) {
-  return scaleLinear([0, max(values, Number) || 1], range);
 }
 
 export function createBars() {
