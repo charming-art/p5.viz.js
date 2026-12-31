@@ -3,14 +3,24 @@ import {scaleBand, scaleLinear} from "d3-scale";
 import {Mark, encode, shape} from "./mark.js";
 
 class Bar extends Mark {
-  compute({data, x, y}, {left, right, top, bottom}) {
+  direction(value) {
+    if (value !== "x" && value !== "y") throw new Error("Expected bar direction x or y.");
+    if (value !== (this._options.direction ?? "y")) this._layout = null;
+    this._options.direction = value;
+    return this;
+  }
+  compute({data, x, y, direction}, {left, right, top, bottom}) {
     const X = data.map(encode(x));
     const Y = data.map(encode(y));
-    const scaleX = scaleBand(X, [left, right]).padding(0.1);
-    const scaleY = scaleLinear([0, max(Y, Number) || 1], [bottom, top]);
+    const horizontal = direction === "x";
+    const scaleX = horizontal ? valueScale(X, [left, right]) : categoryScale(X, [left, right]);
+    const scaleY = horizontal ? categoryScale(Y, [top, bottom]) : valueScale(Y, [bottom, top]);
     const shapes = data.map((row, index) => {
       const x0 = scaleX(X[index]);
       const y0 = scaleY(Y[index]);
+      if (horizontal) {
+        return shape({x: left, y: y0, width: x0 - left, height: scaleY.bandwidth()}, row, index);
+      }
       return shape({x: x0, y: y0, width: scaleX.bandwidth(), height: bottom - y0}, row, index);
     });
     return {shapes, scaleX, scaleY};
@@ -37,6 +47,14 @@ class Bar extends Mark {
     sketch.rectMode(sketch.CORNER);
     sketch.rect(x, y, width, height);
   }
+}
+
+function categoryScale(values, range) {
+  return scaleBand(values, range).padding(0.1);
+}
+
+function valueScale(values, range) {
+  return scaleLinear([0, max(values, Number) || 1], range);
 }
 
 export function createBars() {
