@@ -1,64 +1,81 @@
 <script setup>
-import {ref, onMounted, onBeforeUnmount} from "vue";
+import {ref, onMounted} from "vue";
+import p5Url from "../../../node_modules/p5/lib/p5.min.js?url";
 import {viz} from "../../../src/addon.js";
 
 const props = defineProps(["item", "cover"]);
-const sketches = import.meta.glob("../../examples/*/sketch.js");
-const stage = ref(null);
+const sketches = import.meta.glob("../../examples/*/sketch.js", {query: "?raw", import: "default"});
+const frame = ref(null);
 const plain = ref(false);
 const paused = ref(false);
 const ready = ref(false);
 const failed = ref(false);
-let instance;
 
 onMounted(async () => {
   paused.value = matchMedia("(prefers-reduced-motion: reduce)").matches;
   try {
-    const [{default: P5}, {default: sketch}] = await Promise.all([
-      import("p5"),
-      sketches["../.." + props.item.url + "sketch.js"](),
-    ]);
-    if (!stage.value) return;
-    instance = new P5((p) => {
-      viz(P5, p);
-      let render,
-        active,
-        pinned,
-        phase = 0;
-      p.setup = () => {
-        const canvas = p.createCanvas(1200, 700);
-        p.pixelDensity(2);
-        p.frameRate(30);
-        render = sketch(p);
-        canvas.mousePressed(() => {
-          pinned = pinned ? null : active;
-        });
-        ready.value = true;
-      };
-      p.draw = () => {
-        if (!paused.value) phase += Math.min(p.deltaTime, 80) / 1000;
-        active = render({phase, plain: plain.value, pinned});
-      };
-    }, stage.value);
+    const source = await sketches["../.." + props.item.url + "sketch.js"]();
+    if (!frame.value) return;
+
+    // Keep p5 globals, canvas and event handlers local to this page's frame.
+    const win = frame.value.contentWindow;
+    const doc = win.document;
+    const style = doc.createElement("style");
+    style.textContent =
+      "body{margin:0;overflow:hidden}canvas{display:block;width:100%!important;height:auto!important}";
+    doc.head.append(style);
+    win.addEventListener("error", (e) => {
+      console.error(e.message);
+      failed.value = true;
+    });
+    win.addEventListener("unhandledrejection", (e) => {
+      console.error(e.reason);
+      failed.value = true;
+    });
+    const library = doc.createElement("script");
+    await new Promise((resolve, reject) => {
+      library.onload = resolve;
+      library.onerror = reject;
+      library.src = p5Url;
+      doc.head.append(library);
+    });
+    if (!frame.value) return;
+    win.p5.registerAddon(viz);
+    const script = doc.createElement("script");
+    script.textContent = source;
+    doc.body.append(script);
+    win.paused = paused.value;
+    new win.p5();
+    ready.value = true;
   } catch (error) {
     failed.value = true;
     console.error(error);
   }
 });
-onBeforeUnmount(() => instance?.remove());
 
+function toggleGeometry() {
+  plain.value = !plain.value;
+  frame.value.contentWindow.plain = plain.value;
+}
+function togglePause() {
+  paused.value = !paused.value;
+  frame.value.contentWindow.paused = paused.value;
+}
 function save() {
-  instance.saveCanvas(props.item.title, "png");
+  frame.value.contentWindow.saveCanvas(props.item.title, "png");
 }
 </script>
 
 <template>
-  <div ref="stage" class="stage"><img :src="cover" :alt="item.alt" /></div>
-  <div v-if="ready" class="controls">
+  <div class="stage">
+    <img :src="cover" :alt="item.alt" />
+    <iframe v-if="!failed" ref="frame" :title="item.title" />
+  </div>
+  <p v-if="failed">The sketch could not load. Showing its still preview.</p>
+  <div v-else-if="ready" class="controls">
     <p>{{ item.hint }}</p>
-    <button @click="plain = !plain">{{ plain ? "Show artwork" : "Show geometry" }}</button>
-    <button @click="paused = !paused">{{ paused ? "Play" : "Pause" }}</button>
+    <button @click="toggleGeometry">{{ plain ? "Show artwork" : "Show geometry" }}</button>
+    <button @click="togglePause">{{ paused ? "Play" : "Pause" }}</button>
     <button @click="save">Save PNG ↓</button>
   </div>
-  <p v-else-if="failed">The sketch could not load. Showing its still preview.</p>
 </template>

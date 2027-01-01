@@ -1,24 +1,20 @@
 ---
 title: The sound of data
 order: 5
-status: Blueprint
+status: Live
 medium: Dots · Sound
-description: Scrub through a day of earthquakes and hear their depths.
+description: Scrub through a day of simulated earthquakes and hear their depths.
 alt: Luminous overlapping circular wavefronts on a midnight ground.
+hint: Press Enable sound to listen. Drag across the field to scrub.
+dataset: Simulated seismic events
 ---
 
-## A score of seismic events
+## sketch.js
 
-Choose one UTC day from the [USGS earthquake catalog](https://earthquake.usgs.gov/earthquakes/search/). Save event IDs, timestamps, magnitudes, and depths in kilometers. Record the region and magnitude cutoff. Check for negative or missing depths before choosing the scale.
+<<< ./sketch.js
 
-Position each event by elapsed minutes and depth. Start a ring at the event time. Let magnitude control its maximum radius and deeper events produce lower pitches. The ring is a visual pulse, not a model of seismic propagation.
+## Design notes
 
-## Play at your own pace
-
-Start silent. Offer an explicit sound control, a draggable playhead and a mute button. Allow a single event to be replayed. Keep time, depth and magnitude visible with audio disabled.
-
-## First sketch
-
-Use `createDots()` with elapsed time and nonnegative depth. Compare the playhead with each dot’s timestamp in `draw()`. Trigger sound only when crossing an event, with a limit on simultaneous voices.
+A seeded simulation places 48 events across a day. Time increases to the right and depth increases upward. Larger magnitudes produce larger ripples. Deeper events appear in cyan and play lower notes. Only the brightest pulses follow the playhead. The quieter background rings are decorative. Sound starts muted and uses the browser’s Web Audio API.
 
 **Figure idea.** Capture intersecting rings around a bright playhead, with one selected event labeled.

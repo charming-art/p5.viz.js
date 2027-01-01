@@ -1,24 +1,20 @@
 ---
 title: A woven history
 order: 6
-status: Blueprint
-medium: Stacks · Threads
-description: Trace a changing electricity mix through a tapestry of colored threads.
+status: Live
+medium: Bars · Threads
+description: Trace a simulated electricity mix through a tapestry of colored threads.
 alt: Colored strands sweep through a woven field in bands of changing thickness.
+hint: Move between bands to follow a source. Hold to pull the threads apart.
+dataset: Illustrative generation data
 ---
 
-## Follow a single thread
+## sketch.js
 
-Choose one country and a run of years from [Our World in Data’s energy dataset](https://github.com/owid/energy-data). Reshape annual electricity generation into one row per year and source, in TWh. Use disjoint sources and distinguish missing years from zero generation.
+<<< ./sketch.js
 
-Stack sources in a stable order. A band’s thickness gives its output. Run many fine strokes between matching bands and let the texture change while their boundaries stay fixed.
+## Design notes
 
-## Pull a source out of the weave
-
-On hover, brighten a source across all years. Drag to separate the selected threads and show the original stack behind them. Release to restore the weave. Highlight the nearest year’s total as a reference.
-
-## First sketch
-
-Compute cumulative boundaries in JavaScript. Later, try the proposed `bars.transform("stack")` and use the resulting rectangles to locate the ends of each thread. Check that the stack total matches the source sum.
+Each bar measures a year’s total generation. JavaScript divides the height among five sources. Curves join corresponding layers from year to year. Hovering selects the nearest year and its band. Read the values at the year positions because the connecting curves interpolate between samples. A future stack transform could supply the boundaries directly.
 
 **Figure idea.** Pair one stacked chart and its woven rendering with the same source selected.

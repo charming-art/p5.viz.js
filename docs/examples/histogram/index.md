@@ -1,24 +1,20 @@
 ---
 title: A living histogram
 order: 4
-status: Blueprint
-medium: Bins · Particles
+status: Live
+medium: Bars · Particles
 description: Open a column to discover the individuals behind a distribution.
-alt: Clusters of colorful particles rise from a histogram, with one column dispersing into the air.
+alt: Columns of colored particles show that most observations weigh less than 40 kg.
+hint: Hold a column to scatter its particles. Release to bring them home.
+dataset: Pokémon weights
 ---
 
-## What is inside a bar?
+## sketch.js
 
-Begin with the Pokémon weight table from the existing dot example. Convert hectograms to kilograms and group weights into equal 20 kg intervals. Give each observation a single particle. Keep the same baseline and vertical scale for every bin.
+<<< ./sketch.js
 
-## Scatter and return
+## Design notes
 
-Hover to reveal the interval and its count. Press to release its particles into a small orbit. Leave a faint rectangle in place so the count remains readable. Release to let each particle spring back to its assigned position. A keyboard selection should provide the same inspection.
-
-## First sketch
-
-Prototype with a JavaScript array of bins and a `rows` array on each bin. The proposed `bars.transform("bin")` could later supply interval boundaries and the contributing observations. The transform and direct `bar.rows` access are still design ideas.
-
-**Check.** Count every row once, including the maximum weight. Show an empty interval without inventing a particle.
+Each particle represents one record from the [Pokémon example](https://github.com/charming-art/p5.viz.js/blob/main/test/data/pokemon.json). The sketch converts the 98 weights to kilograms and groups them with JavaScript in 5 kg intervals. Each interval includes its lower bound. A faint rectangle preserves the original count while the particles move. A future bin transform could replace the grouping loop.
 
 **Figure idea.** Capture one bin resting, opening and returning, with the same count visible in every frame.

@@ -5,11 +5,11 @@ import {data as examples} from "./examples.data.js";
 import Sketch from "./Sketch.vue";
 
 const {page, frontmatter} = useData();
-const filters = ["All", "Live", "Blueprint"];
+const filters = ["All", "Dots", "Bars"];
 const filter = ref("All");
 const visible = computed(() => examples.filter(matches));
 function matches(item) {
-  return filter.value === "All" || item.status === filter.value;
+  return filter.value === "All" || item.medium.startsWith(filter.value);
 }
 const covers = import.meta.glob("../../examples/*/cover.*", {eager: true, import: "default", query: "?url"});
 function cover(url) {
@@ -49,8 +49,8 @@ const next = computed(() => examples[(examples.indexOf(current.value) + 1) % exa
       </div>
       <div class="filters" aria-label="Filter examples" role="group">
         <button v-for="f in filters" :key="f" :aria-pressed="filter === f" @click="filter = f">
-          {{ f === "Blueprint" ? "Blueprints" : f }}
-          <small>{{ examples.filter((e) => f === "All" || e.status === f).length }}</small>
+          {{ f }}
+          <small>{{ examples.filter((e) => f === "All" || e.medium.startsWith(f)).length }}</small>
         </button>
       </div>
     </div>
@@ -67,7 +67,7 @@ const next = computed(() => examples[(examples.indexOf(current.value) + 1) % exa
     </div>
   </main>
   <main v-else-if="current" class="detail">
-    <div class="crumb"><a :href="withBase('/')">← All sketches</a> / {{ current.status }}</div>
+    <div class="crumb"><a :href="withBase('/')">← All sketches</a> / {{ current.status }} · {{ current.dataset }}</div>
     <h1>{{ current.title }}</h1>
     <p>{{ current.description }}</p>
     <Sketch v-if="current.status === 'Live'" :key="current.url" :item="current" :cover="cover(current.url)" />

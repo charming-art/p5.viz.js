@@ -6,7 +6,14 @@ medium: Dots · Bézier curves
 description: Follow a year of Seattle weather through 365 moving strands.
 alt: A ridge of coral and cyan filaments peaks in July, with larger blue tips in winter.
 hint: Hover near a tip to read a day. Click to pin or release it.
+dataset: Seattle · 2015
 ---
+
+Save [days.json](/examples/weather/days.json) beside the sketch.
+
+## sketch.js
+
+<<< ./sketch.js
 
 ## Where the summer begins
 
@@ -19,7 +26,3 @@ The day sets the horizontal position and the high temperature in °C sets the he
 Use `dots.shapes()` to get each tip and its original row. Bend the middle of each Bézier curve with a sine wave, then layer several translucent strokes. Because the endpoints stay put, `dots.pick()` can still identify a day.
 
 The [Seattle weather table](https://github.com/vega/vega-datasets/blob/main/data/seattle-weather.csv) comes from Vega Datasets. This sketch keeps the 2015 rows, numbers them from zero, and uses the date, daily high, precipitation, and wind fields.
-
-## Source
-
-<<< ./sketch.js

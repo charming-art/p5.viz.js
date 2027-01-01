@@ -213,11 +213,12 @@ figcaption,
   position: relative;
   aspect-ratio: 12/7;
 }
-.stage canvas {
+.stage iframe {
+  border: 0;
   position: absolute;
   inset: 0;
   width: 100% !important;
-  height: auto !important;
+  height: 100% !important;
 }
 .controls p {
   margin-right: auto;
@@ -261,7 +262,24 @@ pre code {
   background: none;
   padding: 0;
 }
-.copy,
+article .language-js {
+  position: relative;
+}
+article pre {
+  max-height: 65vh;
+}
+.copy {
+  position: absolute;
+  top: -42px;
+  right: 0;
+  background: white;
+}
+.copy::before {
+  content: "Copy sketch.js";
+}
+.copy.copied::before {
+  content: "Copied";
+}
 .lang {
   display: none;
 }
