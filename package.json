@@ -32,6 +32,9 @@
   ],
   "scripts": {
     "dev": "vite",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
     "build": "rm -rf dist && rollup -c",
     "prepublishOnly": "npm run build"
   },
@@ -43,7 +46,9 @@
     "@rollup/plugin-terser": "^1.0.0",
     "p5": "^2.0.3",
     "rollup": "^4.64.7",
-    "vite": "^6.3.5"
+    "vite": "^6.3.5",
+    "vitepress": "1",
+    "vue": "3"
   },
   "dependencies": {
     "d3-array": "^3.2.4",

@@ -2,6 +2,10 @@
 
 A data storytelling library for [p5.js](https://p5js.org/). Requires p5.js 2.x.
 
+## Sketchbook
+
+Run `pnpm docs:dev` for the VitePress gallery. Each [example folder](docs/examples/index.md) contains a preview and design notes. Live examples also include the sketch source. Use `pnpm docs:build` for a static site or `pnpm dev` for the original test gallery.
+
 ## Get started
 
 ### In the browser
